@@ -1,5 +1,13 @@
 # Publishing
 
+## Release
+
+1. Test the exact payload in game and record every passed check with its evidence in `acceptance.json`.
+2. Merge the version bump and its `CHANGELOG.md` section into `main` by pull request.
+3. Push the tag `vX.Y.Z` on that commit of `main`. The release workflow checks tag shape, branch, version and acceptance, then publishes the GitHub release, uploads to Nexus and posts to Discord.
+
+A manual run of the workflow is only a retry; its publish_nexus option uploads to Nexus.
+
 Do not publish before the exact runtime payload passes game acceptance. Record six checks in `acceptance.json`: each mod alone, Settings, gameplay, multiplayer, integration and installation. Every passed check names its log, screenshot or other observed evidence. Packaging checks do not replace game acceptance. The payload hash must match the tested Lua and overlay bytes.
 
 CI builds candidates on Linux and Windows. Both archive hashes must match the local build. The manual Release and update Nexus workflow repeats checks, requires acceptance, builds the release and verifies its public tag and downloaded ZIP/checksum. It never runs on a normal push.
@@ -12,7 +20,7 @@ For the first Nexus release, create the mod page and Main File from the accepted
 | NEXUS_MOD_ID | Numeric Unique Mod ID from the same panel |
 | NEXUS_VORTEX_READY | true only after this mod's actual Nexus/Vortex download and deployment pass |
 
-Use the existing organization secret NEXUSMODS_API_KEY. Its value stays in GitHub Secrets. Later releases use the workflow's publish_nexus option. It verifies that the file group belongs to the configured Nexus mod before upload and requires Nexus's version ID after upload.
+Use the existing organization secret NEXUSMODS_API_KEY. Its value stays in GitHub Secrets. A tag push uploads to Nexus once NEXUS_MOD_ID and NEXUS_FILE_GROUP_ID are set. It verifies that the file group belongs to the configured Nexus mod before upload and requires Nexus's version ID after upload.
 
 The first GitHub release can run with publish_nexus disabled. An existing release is reused only if its tag and uploaded bytes match this exact commit. Failed or unclear Nexus uploads must be inspected on Nexus before another upload; do not replay a timed-out upload automatically.
 
