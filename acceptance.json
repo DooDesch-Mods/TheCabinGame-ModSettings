@@ -1,8 +1,8 @@
 {
-  "accepted": true,
-  "payload_sha256": "f07939f0a5b1a1eddedf2f7f7549e7f16dcdb0df63d3bcd414b0f18a09e0ba58",
-  "game_build": "25553694",
-  "ue4ss": "v3.0.1-1164-g5e627997",
+  "accepted": false,
+  "payload_sha256": "5a7fd898ab8cec9eb960cb933962cfdac655bcde34396be525919ebcfe640731",
+  "game_build": "26649725",
+  "ue4ss": "v4.0.0",
   "checks": {
     "gameplay": {
       "passed": true,
@@ -34,5 +34,5 @@
     }
   },
   "previous_acceptance": "docs/hotfix-validation.json#previous_acceptance",
-  "current_scope": "0.1.3: Workspace/evidence/vortex-startup-crash-20261022/ui-game and control-lifecycle-accepted: actual Mods card/panel open and close with CabinGerman, menu departure and return. code-regressions: optional function discovery 2000 calls/100 ticks before, 0 after. Provider/store/assets unchanged; prior checks retained. No measured FPS improvement claim."
+  "current_scope": "Steam build 26649725: panel and rows recloned from the updated SettingsMaster_WBP/SettingsGameplay_WBP. tests/ingame_panel.py opens Settings and Info with UE4SS v4.0.0 without a crash. Release play test on this build pending."
 }
