@@ -8,6 +8,7 @@ makes the cooked clones crash on load, so this check loads them through the real
 """
 import argparse
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -39,7 +40,7 @@ def panel_state(run):
         'return {open=open, rows=rows}')
 
 
-def window(run, label, function):
+def window(run, label, function, apply=False):
     mark = run.mark()
     run.check("%s: button pressed" % label, press(run, function) == "pressed")
     line = run.wait_line(mark, r"\[CabinModSettings\] info: settings panel attached", 15)
@@ -47,9 +48,43 @@ def window(run, label, function):
     state = panel_state(run)
     run.check("%s: panel in viewport" % label, state.get("open") is True, state)
     run.check("%s: game still answers" % label, run.g.lua("return 1") == 1)
+    if apply:
+        changed = apply_choice(run, RIGHT, "Settings change")
+        restored = apply_choice(run, LEFT, "Settings restore")
+        run.check("Settings restore: original option back", restored != changed, "%s -> %s" % (changed, restored))
     run.g.lua('for _,p in ipairs(FindAllOf("CabinSettingsPanel_C") or {}) do if p:IsValid() and p:IsInViewport() then p["%s"](p) end end; return 1' % CANCEL)
     run.check("%s: closed with Cancel" % label, panel_state(run).get("open") is not True)
     return state
+
+
+CHOICE = ('local row; for _,r in ipairs(FindAllOf("CabinChoiceRow_C") or {}) do '
+          'if r:IsValid() and r:GetParent():IsValid() then row=r end end; '
+          'if not row then return {found=false} end; %s '
+          'return {found=true, option=row.OptionType_T:GetText():ToString(), title=row.SlotTitle_T:GetText():ToString()}')
+RIGHT = "BndEvt__CabinChoiceRow_RightArrow_B_K2Node_ComponentBoundEvent_1_OnButtonPressedEvent__DelegateSignature"
+LEFT = "BndEvt__CabinChoiceRow_LeftArrow_B_K2Node_ComponentBoundEvent_0_OnButtonPressedEvent__DelegateSignature"
+APPLY = "BndEvt__CabinSettingsPanel_Apply_B_K2Node_ComponentBoundEvent_13_OnButtonPressedEvent__DelegateSignature"
+
+
+def stored(run):
+    # ChairMarker keeps its own settings file format (settings.lua), unlike the cabin_store mods.
+    path = run.g.slot.ue4ss / "Mods/CabinChairMarker/Scripts/settings.lua"
+    return path.read_bytes() if path.is_file() else b""
+
+
+def apply_choice(run, arrow, label):
+    before_file = stored(run)
+    before = run.g.lua(CHOICE % "")
+    after = run.g.lua(CHOICE % ('row["%s"](row);' % arrow))
+    run.check("%s: choice row changes" % label, before.get("found") and after.get("option") != before.get("option"),
+              "%s: %s -> %s" % (before.get("title"), before.get("option"), after.get("option")))
+    run.g.lua('for _,p in ipairs(FindAllOf("CabinSettingsPanel_C") or {}) do if p:IsValid() and p:IsInViewport() then p["%s"](p) end end; return 1' % APPLY)
+    end = time.time() + 10
+    while stored(run) == before_file and time.time() < end:
+        time.sleep(0.2)
+    saved = stored(run)
+    run.check("%s: Apply saved the owning mod's settings file" % label, saved != before_file, "%d bytes" % len(saved))
+    return after.get("option")
 
 
 def main():
@@ -62,7 +97,10 @@ def main():
     run.begin("menu card")
     card = run.wait_line(0, r"\[CabinModSettings\] info: Mod Settings card attached", 60)
     run.check("Mods card attached", card is not None)
-    state = window(run, "Settings", SETTINGS)
+    # The card buttons are hooked a moment after the card attaches; a press before that is not seen.
+    bound = run.wait_line(0, r"\[CabinModSettings\] info: hook bound: .*MenuCardModSettings_WBP_C:.*Single_B", 15)
+    run.check("Mods card buttons hooked", bound is not None)
+    state = window(run, "Settings", SETTINGS, apply=True)
     run.check("Settings: one selector row per registered mod", state.get("rows", 0) >= 7, state)
     window(run, "Info", INFO)
     run.check("no new crash dump", crash_dumps(run) == before, [d for d in crash_dumps(run) if d not in before])
