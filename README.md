@@ -20,7 +20,7 @@ Close the game before removal. Remove only this mod's folder and its named conta
 
 ## Build and release
 
-Tested baseline: Steam build `25553694`, Unreal 5.5 and UE4SS `v3.0.1-1164-g5e627997`.
+Tested baseline: Steam build `26649725`, Unreal 5.5 and UE4SS `v4.0.0`.
 
 Use Python 3.13. Run `python -m pip install -r requirements-dev.txt`, `python -m unittest discover -s tests -v`, `python tests/check_lua.py`, then `python tools/package.py`.
 

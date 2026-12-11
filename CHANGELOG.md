@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Opening Settings or Info from the Mods card no longer crashes the game on Steam build `26649725`.
+- Tested with UE4SS `v4.0.0`.
+
 ## 0.1.3 - 2026-10-23
 
 ### Fixed
