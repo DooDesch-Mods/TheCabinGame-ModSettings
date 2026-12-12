@@ -12,7 +12,7 @@ Settings opens a separate window with a selector for each supported installed mo
 
 1. Close the game and install [UE4SS for the cabin game](https://www.nexusmods.com/thecabingame/mods/4).
 2. Copy `Mods/CabinModSettings` from the ZIP into `the_cabin_game/Binaries/Win64/ue4ss/Mods`.
-3. Copy the ZIP's `the_cabin_game/Content/Paks/~mods` files into the matching game folder. Keep the `.pak`, `.utoc` and `.ucas` files together.
+3. Copy the three files from the archive's `the_cabin_game/Content/Paks/~mods` folder (`CabinModSettings_P.pak`, `CabinModSettings_P.utoc`, `CabinModSettings_P.ucas`) into `the_cabin_game/Content/Paks/~mods` in your game folder. Create the `~mods` folder if it does not exist. These files do not go into `ue4ss/Mods`; without them the Mods card does not appear in the main menu.
 
 CabinModSettings is optional for the individual mods. FastTurns and ShortEvents settings take effect next round and are controlled by the host. FastTurns requires its Lua and overlay on every participating client. Other settings are local. Multiplayer acceptance is pending.
 

@@ -12,7 +12,7 @@ Requires [UE4SS 3.0.1 or later](https://www.nexusmods.com/thecabingame/mods/4). 
 
 1. Close the game and install UE4SS in your game folder.
 2. Copy `Mods/CabinModSettings` into `the_cabin_game/Binaries/Win64/ue4ss/Mods`.
-3. Copy the archive's `the_cabin_game/Content/Paks/~mods` files to the same path in your game folder. Keep the three container files together.
+3. Copy the three files from the archive's `the_cabin_game/Content/Paks/~mods` folder (`CabinModSettings_P.pak`, `CabinModSettings_P.utoc`, `CabinModSettings_P.ucas`) into `the_cabin_game/Content/Paks/~mods` in your game folder. Create the `~mods` folder if it does not exist. These files do not go into `ue4ss/Mods`; without them the Mods card does not appear in the main menu.
 
 CabinModSettings is optional. Each function mod uses its defaults and its own validated settings file without the Mods menu. GraphicsProfiles supplies profile templates without the Mods menu and never applies a profile on startup.
 
