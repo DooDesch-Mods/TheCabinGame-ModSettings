@@ -27,3 +27,5 @@ By DooDesch.
 [![DooDesch Mods on Discord](https://mods.doodesch.de/img/card.png)](https://mods.doodesch.de)
 
 Join the DooDesch Mods Discord: update pings, polls on what comes next, and playtests of new mods.
+
+Thank you to everyone who has endorsed Mod Settings. I make these mods in my free time, and it really makes my day.
